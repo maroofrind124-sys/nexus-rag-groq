@@ -43,8 +43,6 @@ FAISS_INDEX_DIR = Path("faiss_index_store")
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 POPULAR_GROQ_MODELS = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "qwen/qwen3-32b",
@@ -57,33 +55,69 @@ POPULAR_GROQ_MODELS = [
 # 2. CUSTOM CSS: VIBRANT COLORS, GLASSMORPHISM, ANIMATIONS & RESPONSIVENESS
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Injects responsive, vibrant, animated styling into the Streamlit app."""
+    """Injects responsive, vibrant, high-contrast animated styling into the Streamlit app."""
     st.markdown(
         """
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
         :root {
-            --bg-primary: #0b0f19;
-            --bg-card: rgba(22, 29, 47, 0.72);
-            --accent-cyan: #00f5d4;
-            --accent-violet: #7b2cbf;
-            --accent-pink: #ff007f;
+            --bg-card: rgba(18, 25, 43, 0.92);
+            --accent-cyan: #22d3ee;
+            --accent-violet: #8b5cf6;
+            --accent-pink: #ec4899;
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(0, 245, 212, 0.28);
+            --text-secondary: #e2e8f0;
+            --border-glow: rgba(34, 211, 238, 0.35);
         }
 
         html, body, [class*="css"] {
             font-family: 'Inter', sans-serif;
+            color: var(--text-main) !important;
         }
 
         /* Animated Background Mesh */
         .stApp {
-            background: radial-gradient(circle at 12% 18%, rgba(123, 44, 191, 0.22), transparent 42%),
-                        radial-gradient(circle at 88% 82%, rgba(0, 245, 212, 0.16), transparent 42%),
-                        linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%);
-            color: var(--text-main);
+            background: radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.22), transparent 42%),
+                        radial-gradient(circle at 88% 82%, rgba(34, 211, 238, 0.16), transparent 42%),
+                        linear-gradient(135deg, #070b14 0%, #0f172a 55%, #111827 100%);
+            color: var(--text-main) !important;
+        }
+
+        /* High-contrast labels, captions, markdown, and widget text */
+        p, span, label, div, .stMarkdown, .stCaption, [data-testid="stWidgetLabel"] label,
+        [data-testid="stWidgetLabel"] p, [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li {
+            color: var(--text-secondary) !important;
+        }
+
+        h1, h2, h3, h4, .stSidebar h1, .stSidebar h2, .stSidebar h3 {
+            color: #f8fafc !important;
+        }
+
+        /* Sidebar Styling & high-contrast inputs */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #0b1220 0%, #111c33 100%) !important;
+            border-right: 1px solid rgba(139, 92, 246, 0.4);
+        }
+
+        section[data-testid="stSidebar"] input,
+        section[data-testid="stSidebar"] textarea,
+        .stTextInput input,
+        .stTextArea textarea {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(148, 163, 184, 0.45) !important;
+        }
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+            border-color: rgba(148, 163, 184, 0.45) !important;
+        }
+
+        section[data-testid="stSidebar"] [data-baseweb="select"] span {
+            color: #f8fafc !important;
         }
 
         /* Keyframe Animations */
@@ -94,32 +128,32 @@ def inject_custom_css() -> None:
         }
 
         @keyframes floatPulse {
-            0%, 100% { transform: translateY(0px); box-shadow: 0 0 18px rgba(0, 245, 212, 0.25); }
-            50% { transform: translateY(-4px); box-shadow: 0 0 28px rgba(255, 0, 127, 0.35); }
+            0%, 100% { transform: translateY(0px); box-shadow: 0 0 14px rgba(34, 211, 238, 0.25); }
+            50% { transform: translateY(-3px); box-shadow: 0 0 22px rgba(236, 72, 153, 0.32); }
         }
 
         @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(14px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         /* Hero Header Banner */
         .hero-banner {
-            background: linear-gradient(120deg, rgba(123, 44, 191, 0.35), rgba(255, 0, 127, 0.25), rgba(0, 245, 212, 0.25));
+            background: linear-gradient(120deg, rgba(109, 40, 217, 0.42), rgba(219, 39, 119, 0.30), rgba(8, 145, 178, 0.35));
             background-size: 200% 200%;
-            animation: gradientShift 8s ease infinite, fadeSlideUp 0.6s ease-out;
+            animation: gradientShift 9s ease infinite, fadeSlideUp 0.5s ease-out;
             border: 1px solid var(--border-glow);
             border-radius: 18px;
-            padding: 1.6rem 2rem;
-            margin-bottom: 1.5rem;
+            padding: 1.5rem 1.9rem;
+            margin-bottom: 1.4rem;
             backdrop-filter: blur(14px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
         }
 
         .hero-title {
-            font-size: clamp(1.6rem, 3vw, 2.35rem);
+            font-size: clamp(1.55rem, 3vw, 2.3rem);
             font-weight: 800;
-            background: linear-gradient(90deg, #00f5d4, #ff70a6, #c77dff);
+            background: linear-gradient(90deg, #67e8f9, #f9a8d4, #d8b4fe);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin: 0 0 0.4rem 0;
@@ -127,10 +161,10 @@ def inject_custom_css() -> None:
         }
 
         .hero-subtitle {
-            color: #cbd5e1;
+            color: #f1f5f9 !important;
             font-size: clamp(0.92rem, 1.5vw, 1.05rem);
             margin: 0;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         /* Status Pill Badges */
@@ -140,20 +174,14 @@ def inject_custom_css() -> None:
             gap: 6px;
             padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-top: 0.8rem;
+            margin-top: 0.75rem;
             margin-right: 0.5rem;
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(0, 245, 212, 0.4);
-            color: #00f5d4;
-            animation: floatPulse 4s ease-in-out infinite;
-        }
-
-        /* Sidebar Styling */
-        section[data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0d1323 0%, #131b31 100%);
-            border-right: 1px solid rgba(123, 44, 191, 0.35);
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            color: #67e8f9 !important;
+            animation: floatPulse 4.5s ease-in-out infinite;
         }
 
         /* Vibrant Action Buttons */
@@ -161,39 +189,68 @@ def inject_custom_css() -> None:
             width: 100%;
             border-radius: 12px;
             border: none;
-            padding: 0.65rem 1.2rem;
+            padding: 0.65rem 1.15rem;
             font-weight: 700;
-            color: #ffffff;
-            background: linear-gradient(90deg, #7b2cbf, #ff007f);
+            color: #ffffff !important;
+            background: linear-gradient(90deg, #7c3aed, #db2777);
             background-size: 200% auto;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 16px rgba(219, 39, 119, 0.35);
         }
 
         .stButton > button:hover {
             background-position: right center;
             transform: translateY(-2px);
-            box-shadow: 0 6px 22px rgba(0, 245, 212, 0.45);
-            color: #ffffff;
+            box-shadow: 0 6px 22px rgba(34, 211, 238, 0.45);
+            color: #ffffff !important;
         }
 
-        /* Chat Message Containers */
+        /* Chat Message Containers - solid high contrast */
         div[data-testid="stChatMessage"] {
-            background: var(--bg-card);
-            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: var(--bg-card) !important;
+            border: 1px solid rgba(148, 163, 184, 0.28) !important;
             border-radius: 16px;
             padding: 1rem 1.2rem;
             margin-bottom: 0.85rem;
-            backdrop-filter: blur(10px);
-            animation: fadeSlideUp 0.35s ease-out;
+            animation: fadeSlideUp 0.3s ease-out;
+        }
+
+        div[data-testid="stChatMessage"] p,
+        div[data-testid="stChatMessage"] code {
+            color: #f8fafc !important;
+        }
+
+        /* Alert / Error / Success / Warning boxes */
+        [data-testid="stAlert"] {
+            background-color: rgba(30, 41, 59, 0.95) !important;
+            color: #f8fafc !important;
+            border-radius: 12px;
+        }
+
+        [data-testid="stAlert"] p,
+        [data-testid="stAlert"] span,
+        [data-testid="stAlert"] code {
+            color: #f8fafc !important;
         }
 
         /* Metric Cards */
         div[data-testid="stMetric"] {
-            background: rgba(30, 41, 59, 0.55);
-            border: 1px solid rgba(0, 245, 212, 0.22);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(34, 211, 238, 0.32);
             border-radius: 14px;
             padding: 0.85rem 1rem;
+        }
+
+        [data-testid="stMetricValue"] {
+            color: #f8fafc !important;
+        }
+
+        /* Inline code pills */
+        code {
+            background-color: rgba(30, 41, 59, 0.95) !important;
+            color: #67e8f9 !important;
+            padding: 0.15rem 0.4rem;
+            border-radius: 6px;
         }
 
         /* Responsive Tweaks for Mobile/Tablet */
@@ -203,7 +260,7 @@ def inject_custom_css() -> None:
                 border-radius: 14px;
             }
             .status-badge {
-                font-size: 0.72rem;
+                font-size: 0.74rem;
                 padding: 4px 10px;
             }
         }
@@ -477,7 +534,7 @@ def main() -> None:
         if selected_preset == "Custom Model ID...":
             active_model = st.text_input(
                 "Enter Custom Groq Model Name",
-                value="llama-3.3-70b-versatile",
+                value="openai/gpt-oss-120b",
                 placeholder="e.g., qwen/qwen3-32b or openai/gpt-oss-120b",
             ).strip()
         else:
